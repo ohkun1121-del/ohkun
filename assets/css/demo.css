@@ -159,7 +159,7 @@ mark{background:#dfe9fb;color:inherit;padding:0 1px;border-radius:2px}
 .demo-shot:hover{border-color:var(--blue)}
 .demo-shot img{display:block;width:100%;height:auto}
 .demo-item:nth-child(2n){padding-left:34px;padding-right:0;border-left:1px solid var(--line)}
-.demo-item .no{margin:0;color:var(--blue);font:700 12px/1 var(--en);letter-spacing:.12em}
+.demo-item .no{margin:0;color:var(--blue);font:700 16px/1 var(--en);letter-spacing:0}
 .demo-item h3{margin:14px 0 10px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
 .demo-item p{margin:0 0 14px;color:var(--sub);font-size:15.5px;line-height:1.9}
 .demo-item .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}

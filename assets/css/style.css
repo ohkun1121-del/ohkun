@@ -99,9 +99,8 @@ h1,h2,h3{
   font-weight:700;
   letter-spacing:.02em;
   line-height:1;
-  transition:transform .2s,background .2s,color .2s,border-color .2s;
+  transition:background .2s,color .2s,border-color .2s;
 }
-.btn:hover{transform:translateY(-2px)}
 .btn-fill{background:var(--navy);color:#fff}
 .btn-fill:hover{background:var(--blue);border-color:var(--blue)}
 .btn-line{background:rgba(255,255,255,.72);color:var(--navy)}
@@ -129,8 +128,8 @@ header{
 .gnav a:hover{color:var(--ink)}
 .gnav a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-right{display:flex;align-items:center;gap:12px}
-.ig{width:38px;height:38px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;transition:transform .2s}
-.ig:hover{transform:translateY(-2px)}
+.ig{width:38px;height:38px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;transition:opacity .2s}
+.ig:hover{opacity:.82}
 .ig svg{width:29px;height:29px}
 .nav-cta{padding:12px 20px;border-radius:7px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;transition:background .2s}
 .nav-cta:hover{background:var(--blue)}
@@ -160,7 +159,7 @@ h1 .dot{color:var(--blue)}
 .hero-side{margin-top:6px;border-top:2px solid var(--navy);counter-reset:hero-fact}
 .hero-side-fact{padding:25px 0;border-bottom:1px solid var(--line);counter-increment:hero-fact}
 .hero-side-fact p{position:relative;margin:0;padding-left:42px;font-size:18px;font-weight:700;line-height:1.55;letter-spacing:-.02em}
-.hero-side-fact p::before{content:"0" counter(hero-fact);position:absolute;left:0;top:.42em;color:var(--blue);font:700 11px/1 var(--en);letter-spacing:.1em}
+.hero-side-fact p::before{content:counter(hero-fact);position:absolute;left:0;top:.42em;color:var(--blue);font:700 11px/1 var(--en);letter-spacing:.1em}
 .hero-side-fact small{display:block;margin-top:7px;color:var(--sub);font-size:14px;font-weight:400;line-height:1.65;letter-spacing:0}
 .facts{
   width:100%;
@@ -204,7 +203,7 @@ h1 .dot{color:var(--blue)}
   background:transparent;
   box-shadow:none;
 }
-.feature .no,.card .no{color:var(--blue);font:700 12px/1 var(--en);letter-spacing:.12em}
+.feature .no,.card .no{color:var(--blue);font:700 16px/1 var(--en);letter-spacing:0}
 .feature h3{margin:19px 0 22px;font-size:clamp(31px,3.3vw,43px);font-weight:700;line-height:1.4;letter-spacing:-.04em}
 .feature-copy>p{margin:0 0 20px;color:#4e5f72;font-size:16px;line-height:1.95}
 .feature-copy>p b{color:var(--ink)}
@@ -273,8 +272,8 @@ section#company{background:var(--paper)}
 .ct-copy p:not(.eyebrow){margin:0 0 18px;color:#506178;font-size:16px;line-height:1.95}
 .ct-sns{display:flex;align-items:center;gap:14px;margin-top:32px}
 .ct-sns .lbl{color:#5a687b;font-size:14px;font-weight:700}
-.ig-lg{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:11px;background:transparent;color:inherit;box-shadow:none;transition:transform .2s}
-.ig-lg:hover{transform:translateY(-2px)}
+.ig-lg{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:11px;background:transparent;color:inherit;box-shadow:none;transition:opacity .2s}
+.ig-lg:hover{opacity:.82}
 .ig-lg svg{width:32px;height:32px}
 .form-card{padding:42px;border:1px solid #cbd6e4;border-radius:8px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:none}
 .form-grid{display:grid;gap:22px}
@@ -412,7 +411,7 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
 .split>*:nth-child(2n){padding-left:34px;border-left:1px solid var(--line)}
 .split h3{margin:14px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
 .split p{margin:0 0 14px;color:var(--sub);font-size:15.5px;line-height:1.9}
-.split .no{margin:0;color:var(--blue);font:700 12px/1 var(--en);letter-spacing:.12em}
+.split .no{margin:0;color:var(--blue);font:700 16px/1 var(--en);letter-spacing:0}
 .split .more{display:inline-flex;color:var(--blue);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* よくある質問 */
@@ -825,11 +824,12 @@ h1,.hero h1{font-size:clamp(34px,3.8vw,48px);line-height:1.3;letter-spacing:-.03
 .gnav-item{position:relative}
 .gnav-sub{display:none;position:absolute;left:-14px;top:100%;z-index:60;min-width:300px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .gnav-item:hover .gnav-sub,.gnav-item:focus-within .gnav-sub{display:grid}
-.gnav .gnav-sub a{display:block;padding:10px 12px;border-radius:6px;color:var(--ink);font-weight:700;line-height:1.5}
+.gnav .gnav-sub a{display:block;padding:10px 12px;border-radius:6px;color:var(--navy);font-weight:700;line-height:1.5;transition:background .2s,color .2s}
 .gnav .gnav-sub a::after{content:none}
-.gnav .gnav-sub a:hover,.gnav .gnav-sub a[aria-current="page"]{background:var(--soft);color:var(--ink)}
-.gnav-sub b{display:block;font-size:14px}
-.gnav-sub span{display:block;margin-top:2px;color:var(--sub);font-size:12.5px;font-weight:400}
+.gnav .gnav-sub a:hover,.gnav .gnav-sub a[aria-current="page"]{background:var(--soft);color:var(--blue)}
+/* 見出しは上の並びと同じ太さ（<b> の既定 bolder だと一段太い書体になる）。説明は本文と同じ書体・色 */
+.gnav-sub b{display:block;font-size:14px;font-weight:700;letter-spacing:.015em;color:inherit}
+.gnav-sub span{display:block;margin-top:2px;color:var(--sub);font-size:12.5px;font-weight:400;letter-spacing:.015em;line-height:1.6}
 @media(max-width:780px){
   .gnav.open{max-height:calc(100vh - 68px);overflow-y:auto;padding-bottom:24px}
   .gnav.open .gnav-item{border-bottom:1px solid var(--line)}
