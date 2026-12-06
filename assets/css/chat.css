@@ -1,0 +1,410 @@
+/* O-kunの案内チャット（assets/js/chat/widget.js が作る右下のボタンと会話の窓）
+   色と書体は style.css の変数を使う。角丸は 6〜8px、動きは 200ms 前後で控えめに */
+.okc{
+  --okc-r:8px;
+  --okc-pad:16px;
+  font-family:var(--jp);
+  color:var(--ink);
+  letter-spacing:.01em;
+}
+.okc *,.okc *::before,.okc *::after{box-sizing:border-box}
+:where(.okc) :where(button){font:inherit;color:inherit}
+.okc-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 右下のボタン ---------- */
+.okc-launch{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:45;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:52px;
+  padding:0 20px 0 16px;
+  border:1px solid var(--navy);
+  border-radius:99px;
+  background:var(--navy);
+  color:#fff!important;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+  box-shadow:0 6px 18px rgba(21,34,56,.18);
+  transition:background .2s,border-color .2s,transform .2s,bottom .2s ease;
+}
+.okc-launch:hover{background:var(--blue);border-color:var(--blue)}
+.okc-launch svg{flex:none}
+.okc.is-open .okc-launch,.okc.okc-away .okc-launch{visibility:hidden;opacity:0;transform:scale(.9)}
+.okc.okc-away .okc-teaser{display:none}
+.okc-launch:focus-visible{outline:3px solid rgba(36,95,202,.55);outline-offset:3px}
+
+/* 最初の声かけ */
+.okc-teaser{
+  position:fixed;
+  right:24px;
+  bottom:88px;
+  z-index:45;
+  display:flex;
+  align-items:flex-start;
+  max-width:300px;
+  border:1px solid #cbd6e4;
+  border-radius:var(--okc-r);
+  background:var(--paper);
+  box-shadow:0 8px 22px rgba(21,34,56,.12);
+  animation:okc-in .22s ease both;
+}
+.okc-teaser-open{flex:1;padding:12px 4px 12px 14px;border:0;background:none;text-align:left;font-size:13.5px!important;line-height:1.65;cursor:pointer}
+.okc-teaser-open:hover{color:var(--blue)}
+.okc-teaser-x{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:4px 4px 0 0;border:0;border-radius:6px;background:none;color:var(--sub)}
+.okc-teaser-x:hover{background:var(--soft)}
+
+/* ---------- 会話の窓 ---------- */
+.okc-panel{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:70;
+  display:flex;
+  flex-direction:column;
+  width:400px;
+  height:min(680px,calc(100vh - 48px));
+  height:min(680px,calc(100dvh - 48px));
+  border:1px solid #cbd6e4;
+  border-radius:12px;
+  background:var(--paper);
+  box-shadow:0 18px 48px rgba(21,34,56,.18);
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.okc-panel.in{opacity:1;transform:none}
+
+.okc-head{
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:12px 10px 12px var(--okc-pad);
+  border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.okc-ttl{flex:1;min-width:0}
+.okc-ttl h2{margin:0;font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:.03em;outline:none}
+.okc-ttl p{margin:1px 0 0;color:var(--faint);font-size:11.5px;line-height:1.5}
+.okc-reset{
+  flex:none;
+  min-height:36px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--sub)!important;
+  font-size:12.5px;
+  font-weight:700;
+  transition:border-color .2s,color .2s;
+}
+.okc-reset:hover{border-color:var(--blue);color:var(--blue)!important}
+.okc-x{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:none;color:var(--ink);transition:background .2s}
+.okc-x:hover{background:var(--soft)}
+
+.okc-log{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:16px var(--okc-pad) 8px;
+  position:relative;
+  background:#f7f8fa;
+  scroll-padding:12px;
+}
+
+/* 吹き出し */
+.okc-msg{
+  width:fit-content;
+  max-width:100%;
+  margin:0 0 12px;
+  font-size:14.5px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+  animation:okc-in .2s ease both;
+}
+.okc-bot{
+  max-width:94%;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:var(--okc-r);
+  border-top-left-radius:3px;
+  background:var(--paper);
+}
+.okc-user{
+  max-width:84%;
+  margin-left:auto;
+  padding:9px 14px;
+  border-radius:var(--okc-r);
+  border-top-right-radius:3px;
+  background:var(--navy);
+  color:#fff;
+  white-space:pre-wrap;
+}
+.okc-bot>*:first-child{margin-top:0}
+.okc-bot>*:last-child{margin-bottom:0}
+.okc-p{margin:0 0 8px;line-break:strict}
+.okc-p strong,.okc-list strong,.okc-tbl strong{font-weight:700;color:var(--navy)}
+.okc-a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.okc-list{margin:4px 0 10px;padding-left:1.35em}
+.okc-list li{margin:3px 0;padding-left:2px}
+.okc-list li::marker{color:var(--blue)}
+ol.okc-list li::marker{font-weight:700;font-variant-numeric:tabular-nums}
+.okc-note{
+  margin:10px 0 0;
+  padding-top:9px;
+  border-top:1px solid var(--line);
+  color:var(--faint);
+  font-size:12.5px;
+  line-height:1.7;
+}
+.okc-dyn{padding:8px 10px;border-radius:6px;background:var(--soft);font-size:13.5px}
+.okc-sys{margin:12px 0;border-top:1px dashed #c4ccd6;height:0;overflow:hidden;color:transparent}
+
+/* 表（項目と内容） */
+.okc-tbl{margin:6px 0 10px;border-top:1px solid var(--ink)}
+.okc-tbl>div{display:grid;grid-template-columns:minmax(5.5em,32%) 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.okc-tbl dt{margin:0;color:var(--sub);font-size:12.5px;font-weight:700;line-height:1.6}
+.okc-tbl dd{margin:0;font-size:13.5px;line-height:1.65;font-variant-numeric:tabular-nums}
+
+/* ページへの案内 */
+.okc-links{margin:6px 0 10px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.okc-card{
+  position:relative;
+  display:block;
+  padding:9px 28px 9px 0;
+  border-bottom:1px solid var(--line);
+  transition:color .2s;
+}
+.okc-card::after{
+  content:"";
+  position:absolute;
+  right:8px;
+  top:50%;
+  width:7px;
+  height:7px;
+  margin-top:-4px;
+  border-top:1.6px solid currentColor;
+  border-right:1.6px solid currentColor;
+  transform:rotate(45deg);
+  color:var(--sub);
+}
+.okc-card b{display:block;color:var(--navy);font-size:13.5px;line-height:1.55}
+.okc-card span{display:block;margin-top:1px;color:var(--sub);font-size:12px;line-height:1.55}
+.okc-card:hover b,.okc-card:hover::after{color:var(--blue)}
+.okc-card[target="_blank"] b::after{content:"（別のタブ）";color:var(--faint);font-size:11px;font-weight:400}
+
+/* ボタン */
+.okc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.okc-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:6px 13px;
+  border:1px solid var(--navy);
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--navy)!important;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.okc-btn:hover{border-color:var(--blue);color:var(--blue)!important}
+.okc-btn.okc-primary{background:var(--navy);color:#fff!important}
+.okc-btn.okc-primary:hover{background:var(--blue);border-color:var(--blue);color:#fff!important}
+.okc-wide{display:flex;width:100%;min-height:46px;margin-top:8px;font-size:14px}
+
+/* 次によく聞かれること */
+.okc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.okc-chips-h{flex-basis:100%;margin:2px 0 2px;color:var(--faint);font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.okc-chip{
+  min-height:36px;
+  padding:5px 12px;
+  border:1px solid #b9c7da;
+  border-radius:6px;
+  background:var(--paper);
+  color:var(--navy)!important;
+  font-size:13px!important;
+  font-weight:700;
+  line-height:1.45;
+  text-align:left;
+  transition:border-color .2s,color .2s;
+}
+.okc-chip:hover{border-color:var(--blue);color:var(--blue)!important}
+
+/* 選択肢（質問に1つずつ答えるカード） */
+.okc-opts{display:grid;gap:6px;max-width:94%;margin:0 0 14px}
+.okc-opt{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:9px 36px 9px 14px;
+  border:1px solid #b9c7da;
+  border-radius:var(--okc-r);
+  background:var(--paper);
+  color:var(--ink)!important;
+  font-size:14px!important;
+  font-weight:700;
+  line-height:1.5;
+  text-align:left;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.okc-opt::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:1.6px solid var(--sub);border-right:1.6px solid var(--sub);transform:rotate(45deg)}
+.okc-opt:hover{border-color:var(--blue);background:#f4f7fc;color:var(--blue)!important}
+
+/* 最初の画面 */
+.okc-home{max-width:94%;margin:0 0 14px}
+.okc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.okc-tile{
+  min-height:48px;
+  padding:8px 10px;
+  border:1px solid #b9c7da;
+  border-radius:var(--okc-r);
+  background:var(--paper);
+  color:var(--navy)!important;
+  font-size:13.5px!important;
+  font-weight:700;
+  line-height:1.45;
+  text-align:left;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.okc-tile:hover{border-color:var(--blue);background:#f4f7fc;color:var(--blue)!important}
+.okc-home .okc-chips-h{margin-top:14px}
+.okc-faq{margin:4px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.okc-faq button{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:42px;
+  padding:9px 26px 9px 2px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:none;
+  color:var(--navy)!important;
+  font-size:13.5px!important;
+  font-weight:700;
+  line-height:1.5;
+  text-align:left;
+  transition:color .2s;
+}
+.okc-faq button::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:1.6px solid var(--sub);border-right:1.6px solid var(--sub);transform:rotate(45deg)}
+.okc-faq button:hover{color:var(--blue)!important}
+
+/* 入力中の表示 */
+.okc-typing{display:flex;gap:5px;padding:14px 16px}
+.okc-typing i{width:6px;height:6px;border-radius:50%;background:#9aa6b5;animation:okc-dot 1s ease-in-out infinite}
+.okc-typing i:nth-child(2){animation-delay:.15s}
+.okc-typing i:nth-child(3){animation-delay:.3s}
+
+/* 入力の候補 */
+.okc-sug{
+  flex:none;
+  max-height:40%;
+  overflow-y:auto;
+  padding:6px;
+  border-top:1px solid var(--line);
+  background:var(--paper);
+}
+.okc-sug-i{
+  padding:9px 10px;
+  border-radius:6px;
+  color:var(--navy);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.5;
+  cursor:pointer;
+}
+.okc-sug-i:hover,.okc-sug-i[aria-selected="true"]{background:var(--soft);color:var(--blue)}
+
+/* 入力欄 */
+.okc-form{
+  flex:none;
+  display:flex;
+  gap:8px;
+  padding:10px 12px 6px;
+  border-top:1px solid var(--line);
+  background:var(--paper);
+}
+.okc-in{
+  flex:1;
+  min-width:0;
+  min-height:46px;
+  padding:10px 12px;
+  border:1px solid #ccd4de;
+  border-radius:var(--okc-r);
+  background:#f8f9fb;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.4;
+  outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.okc-in::placeholder{color:#7a8492}
+.okc-in:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(36,95,202,.1)}
+.okc-send{
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:46px;
+  min-height:46px;
+  border:0;
+  border-radius:var(--okc-r);
+  background:var(--navy);
+  color:#fff!important;
+  transition:background .2s;
+}
+.okc-send:hover{background:var(--blue)}
+.okc-foot{flex:none;margin:0;padding:0 12px 9px;background:var(--paper);color:var(--faint);font-size:11px;line-height:1.5;text-align:center}
+
+@keyframes okc-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes okc-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* ---------- スマートフォン ---------- */
+@media(max-width:780px){
+  .okc-launch{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:48px;padding:0 16px 0 13px;font-size:14px}
+  /* 画面下の「無料で相談する」が出ている間は、その上に置く */
+  .m-cta:not(.hide)~.okc .okc-launch{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .okc-teaser{display:none!important}
+  .okc-panel{
+    inset:0 0 auto 0;
+    right:0;
+    bottom:auto;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    transform:translateY(16px);
+  }
+  .okc-head{padding:calc(8px + env(safe-area-inset-top)) 6px 8px 14px}
+  .okc-log{padding:14px 12px 6px}
+  .okc-bot,.okc-opts,.okc-home{max-width:100%}
+  .okc-form{padding:8px 10px 4px}
+  .okc-foot{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  html.okc-lock,html.okc-lock body{overflow:hidden}
+}
+@media(max-width:360px){
+  .okc-grid{grid-template-columns:1fr}
+  .okc-tbl>div{grid-template-columns:1fr;gap:0}
+}
+/* メニューを開いている間は、右下のボタンを隠す */
+body:has(.gnav.open) .okc-launch{display:none}
+/* パソコンで、右下のボタンがフッターの文字に重ならないよう下に余白を足す */
+@media(min-width:781px){body.has-okc footer{padding-bottom:96px}}
+
+@media(prefers-reduced-motion:reduce){
+  .okc *,.okc-panel,.okc-launch{animation:none!important;transition:none!important}
+}
+@media print{.okc{display:none!important}}

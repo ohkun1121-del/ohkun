@@ -60,7 +60,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   await new Promise(r => server.listen(PORT, HOST, r));
   const br = await chromium.launch();
-  const hide = '.okun-bar,header,.m-cta{display:none!important}';
+  const hide = '.okun-bar,header,.m-cta,.okc{display:none!important}';
 
   // 制作見本: パソコン（1280×800）とスマートフォン（390×780、2倍）
   for (const n of ['cafe', 'salon', 'reform']) {
@@ -119,7 +119,7 @@ async function main() {
         const errs = [];
         p.on('pageerror', e => errs.push(e.message));
         await p.goto(B + u, { waitUntil: 'networkidle' });
-        await p.addStyleTag({ content: '.m-cta{display:none!important}' }); // 全体を撮ると画面下の固定ボタンが途中に写るため隠す
+        await p.addStyleTag({ content: '.m-cta,.okc{display:none!important}' }); // 全体を撮ると画面下の固定ボタンが途中に写るため隠す
         await settle(p);
         const sw = await p.evaluate(() => document.documentElement.scrollWidth);
         const name = (u || 'top').replace(/\/$/, '').replace(/\//g, '_') || 'top';
