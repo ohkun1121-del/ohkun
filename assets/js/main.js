@@ -53,7 +53,7 @@
      表示を遅らせないよう、ページが落ち着いてから読み込む。data-no-chat を付けたページには出さない */
   (function () {
     if (!mainSrc || document.body.hasAttribute('data-no-chat')) return;
-    var v = '?v=20261206';
+    var v = '?v=20261207';
     var base = new URL('chat/', mainSrc);
     var loaded = false;
     function load() {
