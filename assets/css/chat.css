@@ -19,17 +19,17 @@
   z-index:45;
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  min-height:52px;
-  padding:0 20px 0 16px;
+  gap:7px;
+  min-height:44px;
+  padding:0 16px 0 13px;
   border:1px solid var(--navy);
   border-radius:99px;
   background:var(--navy);
   color:#fff!important;
-  font-size:15px;
+  font-size:14px;
   font-weight:700;
   letter-spacing:.04em;
-  box-shadow:0 6px 18px rgba(21,34,56,.18);
+  box-shadow:0 4px 14px rgba(21,34,56,.16);
   transition:background .2s,border-color .2s,transform .2s,bottom .2s ease;
 }
 .okc-launch:hover{background:var(--blue);border-color:var(--blue)}
@@ -42,7 +42,7 @@
 .okc-teaser{
   position:fixed;
   right:24px;
-  bottom:88px;
+  bottom:80px;
   z-index:45;
   display:flex;
   align-items:flex-start;
@@ -372,7 +372,7 @@ ol.okc-list li::marker{font-weight:700;font-variant-numeric:tabular-nums}
 
 /* ---------- スマートフォン ---------- */
 @media(max-width:780px){
-  .okc-launch{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:48px;padding:0 16px 0 13px;font-size:14px}
+  .okc-launch{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
   /* 画面下の「無料で相談する」が出ている間は、その上に置く */
   .m-cta:not(.hide)~.okc .okc-launch{bottom:calc(84px + env(safe-area-inset-bottom))}
   .okc-teaser{display:none!important}

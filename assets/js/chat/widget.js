@@ -66,7 +66,9 @@
     var s = size || 20;
     return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + '</svg>';
   }
-  var ICON_BUBBLE = '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.2 3.6c-.3.3-.8 0-.8-.4V16h0a1.5 1.5 0 0 1-1-1.4z"/>';
+  /* 丸い吹き出しの中に「?」（右下のボタン） */
+  var ICON_ASK = '<path d="M12 4.5c4.4 0 8 3 8 6.8s-3.6 6.8-8 6.8c-1 0-2-.15-2.9-.45L5 19.5l1.2-3.4C4.8 14.9 4 13.2 4 11.3 4 7.5 7.6 4.5 12 4.5z"/>' +
+    '<path d="M10.1 9.7a1.95 1.95 0 1 1 2.6 1.85c-.42.16-.7.52-.7.95v.3"/><circle cx="12" cy="14.6" r=".5" fill="currentColor"/>';
   var ICON_CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>';
   var ICON_SEND = '<path d="M5 12h13M13 6l6 6-6 6"/>';
 
@@ -118,7 +120,7 @@
   var wrap = el('div', 'okc');
   wrap.id = 'okc';
   wrap.innerHTML =
-    '<button type="button" class="okc-launch" aria-expanded="false" aria-controls="okc-panel">' + svg(ICON_BUBBLE, 22) + '<span>質問する</span></button>' +
+    '<button type="button" class="okc-launch" aria-expanded="false" aria-controls="okc-panel">' + svg(ICON_ASK, 20) + '<span>質問する</span></button>' +
     '<div class="okc-teaser" hidden><button type="button" class="okc-teaser-open">料金・補助金・進め方など、<br>このサイトの内容にすぐお答えします</button><button type="button" class="okc-teaser-x" aria-label="案内を閉じる">' + svg(ICON_CLOSE, 14) + '</button></div>' +
     '<section class="okc-panel" id="okc-panel" role="dialog" aria-modal="false" aria-labelledby="okc-title" aria-describedby="okc-sub" hidden>' +
       '<div class="okc-head">' +
