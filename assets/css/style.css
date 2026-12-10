@@ -49,14 +49,16 @@ select::-ms-expand{display:none}
 .hero-lead,.sec-lead,.mission p,.feature p,.card p,.tl p,.co-copy p,.ct-copy p{
   line-break:strict;
   text-wrap:pretty;
-  word-break:normal;
   overflow-wrap:break-word;
 }
 h1,h2,h3{
   line-break:strict;
   text-wrap:balance;
   word-break:auto-phrase;
+  overflow-wrap:break-word;
 }
+/* 同じ文節を1行に収め、1行より長い場合は文節の中でも折り返す。 */
+.phrase{display:inline-block;max-inline-size:100%;overflow-wrap:break-word}
 .keep-together{white-space:nowrap}
 .wrap{width:min(calc(100% - 64px),var(--max));margin:auto}
 .sec{padding:84px 0}
@@ -223,7 +225,7 @@ h1 .dot{color:var(--blue)}
 .card{min-height:365px;padding:38px 32px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;transition:none}
 .feature + .card{border-left:1px solid var(--line)}
 .card:hover{transform:none;border-color:var(--line);box-shadow:none}
-.card h3{margin:18px 0 15px;white-space:nowrap;font-size:24px;font-weight:700;letter-spacing:-.025em}
+.card h3{margin:18px 0 15px;font-size:24px;font-weight:700;letter-spacing:-.025em}
 .card>p{margin:0 0 25px;color:var(--sub);font-size:15.5px;line-height:1.9}
 .card ul{margin:0;padding:0;border-top:1px solid var(--line);list-style:none}
 .card li{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.75}
@@ -336,7 +338,7 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
   .fact p{gap:14px;font-size:16px}
   .fact p small{font-size:12.5px}
   .sec h2.title,.mission h2,.speed-head h2,.ct-copy h2{font-size:35px}
-  .mission h2 br,.speed-head h2 br,.ct-copy h2 br{display:none}
+  .desktop-break{display:none}
   .feature{padding:38px 0;gap:34px;border-radius:0}
   .feature-copy>p{font-size:15px}
   .price-box{padding:27px 22px}
@@ -472,7 +474,6 @@ footer{padding:52px 0 28px;border-top:1px solid var(--line);background:var(--bg)
 @media(max-width:780px){
   .page-hero{padding:104px 0 44px}
   .page-hero h1{font-size:clamp(30px,8.4vw,40px)}
-  .page-hero .desktop-break{display:none}
   .page-lead{font-size:16px}
   .split{grid-template-columns:1fr}
   .split>*,.split>*:nth-child(2n){padding:28px 0;border-left:0}
@@ -727,6 +728,7 @@ ol.timeline{margin:0;padding:0;list-style:none}
 /* 日本語の改行: 行頭禁則を厳しくし、1文字だけ次の行に落ちるのを避ける */
 body{line-break:strict}
 p,li,dd,td,th,summary,.page-lead,.note{text-wrap:pretty}
+main :where(p,li,dd,summary){word-break:auto-phrase;overflow-wrap:anywhere}
 .nobr{white-space:nowrap}
 /* 3列の区切り: 列の幅をそろえる */
 .split.three{column-gap:0}
