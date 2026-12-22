@@ -246,7 +246,7 @@ h1 .dot{color:var(--blue)}
 .tl .stno{display:block;width:auto;height:auto;margin:0;border-radius:0;background:none;color:var(--blue);font:700 12px/1 var(--en)}
 .tl h3{margin:23px 0 12px;font-size:21px;font-weight:700;letter-spacing:-.02em}
 .tl p{margin:0;color:var(--sub);font-size:15px;line-height:1.85}
-.tl .stno .badge{display:inline-block;margin-left:10px;padding:3px 8px;border-radius:4px;background:var(--navy);color:#fff;font:700 11.5px/1.2 var(--jp);letter-spacing:.04em;vertical-align:-1px}
+.tl .stno .badge{display:inline-block;margin-left:10px;padding:3px 8px;border-radius:4px;background:var(--navy);color:#fff;font:700 12px/1.2 var(--jp);letter-spacing:.04em;vertical-align:-1px}
 .speed-note{display:flex;gap:17px;align-items:flex-start;margin-top:34px;padding:21px 24px;border:1px solid #cbd6e4;border-radius:8px;background:var(--soft);color:#425166;font-size:15px;line-height:1.85}
 .speed-note::before{content:"補足";flex:none;width:auto;height:auto;margin-top:5px;border-radius:0;background:none;color:var(--blue);font:700 12px/1.4 var(--jp);letter-spacing:.06em;white-space:nowrap}
 
@@ -903,3 +903,11 @@ a.link-chip,.prose a.link-chip,.article a.link-chip,.split .more{
 }
 a.link-chip:hover,.prose a.link-chip:hover,.article a.link-chip:hover,.split .more:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:780px){a.link-chip,.prose a.link-chip,.split .more{min-height:44px}}
+
+/* ===== スマホで押しやすい高さ（2026-12-22） =====
+   パンくず・お知らせ・会社概要の表のリンクも、押せる高さを 44px 以上にする。
+   padding で広げた分を同じ大きさの負の margin で戻し、見た目の配置は変えない */
+@media(max-width:780px){
+  .crumbs a,.news a,.details:not(.history) dd>a.text-link:only-child{display:inline-block;padding:11px 0;margin:-11px 0}
+  .news a{display:block}
+}
